@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef2f3">
+    <title>Print Color Stock</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="locked">
+    <section class="login-screen" id="loginScreen" aria-label="Worker login">
+      <form class="login-card" id="loginForm">
+        <div class="brand login-brand">
+          <div class="brand-mark" aria-hidden="true">PC</div>
+          <div>
+            <h1>Print Color Stock</h1>
+            <p>Worker access</p>
+          </div>
+        </div>
+        <label>
+          <span>Worker password</span>
+          <input id="passwordInput" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">Open App</button>
+        <p id="loginMessage">Enter the department worker password to continue.</p>
+      </form>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Color stock workspace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PC</div>
+          <div>
+            <h1>Print Color Stock</h1>
+            <p>Weekly leftover color manager</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>Stock</h2>
+          <div class="stat-grid">
+            <div>
+              <span id="totalColors">0</span>
+              <small>Colors</small>
+            </div>
+            <div>
+              <span id="locationCount">0</span>
+              <small>Locations</small>
+            </div>
+            <div>
+              <span id="storageSize">0 KB</span>
+              <small>Local size</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Tools</h2>
+          <button class="tool-button" id="exportJsonBtn" type="button">Export JSON</button>
+          <button class="tool-button" id="exportCsvBtn" type="button">Export CSV</button>
+          <label class="tool-button file-button" for="importJsonInput">Import JSON</label>
+          <input id="importJsonInput" type="file" accept="application/json,.json">
+          <button class="tool-button warning" id="sundayResetBtn" type="button">Sunday Reset</button>
+          <button class="tool-button danger" id="clearBtn" type="button">Clear All</button>
+        </section>
+
+        <p class="storage-note" id="storageNote">Saved offline in this browser. Stock clears automatically the first time this app opens on Sunday.</p>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Printing color stock</p>
+            <h2>Color Availability</h2>
+          </div>
+          <button class="primary-button" id="focusSaveBtn" type="button">Add Colors</button>
+        </header>
+
+        <section class="controls" aria-label="Find colors">
+          <label class="search-wrap">
+            <span>Search color or design</span>
+            <input id="searchInput" type="search" placeholder="Example: 780 or 780:40:21:43">
+          </label>
+
+          <label>
+            <span>Location</span>
+            <select id="locationFilter">
+              <option value="all">All locations</option>
+              <option>Colour Kitchen</option>
+              <option>RSP 1</option>
+              <option>RSP 2</option>
+              <option>RSP 3</option>
+              <option>RSP 4</option>
+              <option>RSP 5</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="updatedDesc">Recently updated</option>
+              <option value="codeAsc">Color A-Z</option>
+              <option value="locationAsc">Location A-Z</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="availability-card" id="availabilityCard">
+          <div>
+            <p class="eyebrow">Search result</p>
+            <h3 id="availabilityTitle">Enter a color or design to check stock</h3>
+          </div>
+          <p id="availabilityDetail">Search one color like 780 or a complete design like 780:40:21:43.</p>
+        </section>
+
+        <section class="content-grid">
+          <form class="editor" id="colorForm">
+            <div class="form-head">
+              <div>
+                <p class="eyebrow">Save stock</p>
+                <h3>Leftover colors</h3>
+              </div>
+              <button class="ghost-button" id="resetFormBtn" type="button">Reset</button>
+            </div>
+
+            <label>
+              <span>Location</span>
+              <select id="locationInput" required>
+                <option>Colour Kitchen</option>
+                <option>RSP 1</option>
+                <option>RSP 2</option>
+                <option>RSP 3</option>
+                <option>RSP 4</option>
+                <option>RSP 5</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Stock colors</span>
+              <textarea id="codesInput" rows="8" placeholder="780,40,21,43" required></textarea>
+            </label>
+
+            <div class="split">
+              <label>
+                <span>Quantity per color</span>
+                <input id="quantityInput" type="number" min="1" step="1" value="1">
+              </label>
+              <label>
+                <span>Batch or design</span>
+                <input id="batchInput" type="text" placeholder="Week 22 leftover">
+              </label>
+            </div>
+
+            <label>
+              <span>Notes</span>
+              <textarea id="notesInput" rows="4" placeholder="Optional remarks for next week's design planning."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save Colors</button>
+              <button class="secondary-button" id="sampleBtn" type="button">Load Sample</button>
+            </div>
+          </form>
+
+          <section class="records-area" aria-live="polite">
+            <div class="records-head">
+              <div>
+                <h3>Available leftover colors</h3>
+                <p id="resultCount">0 shown</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Type</th>
+                    <th>Used in designs</th>
+                    <th>Location</th>
+                    <th>Qty</th>
+                    <th>Updated</th>
+                    <th aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="colorsBody"></tbody>
+              </table>
+              <div class="empty-state" id="emptyState">
+                <h3>No leftover colors saved</h3>
+                <p>Select a location, enter one or more stock colors separated with commas, and save them for next week's designs.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="rowTemplate">
+      <tr>
+        <td data-label="Color"></td>
+        <td data-label="Type"></td>
+        <td data-label="Used in designs"></td>
+        <td data-label="Location"></td>
+        <td data-label="Qty"></td>
+        <td data-label="Updated"></td>
+        <td data-label="Actions" class="row-actions"></td>
+      </tr>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
